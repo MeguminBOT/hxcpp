@@ -249,6 +249,13 @@ class TestCommon extends Test {
     }
 
     @:depends(testStatus)
+
+    function testDynamicMethod() {
+        Common.instance.dynamicMethod();
+
+        Assert.equals(3, Common.callbackSet, 'Bad cppia closure');
+    }
+
     function testInterfaceCalling() {
         final obj : IFoo = Type.createInstance(Type.resolveClass('ClientFoo'), []);
 

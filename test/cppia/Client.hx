@@ -388,5 +388,6 @@ class Client
       Common.status = "ok";
 
       Common.callback = () -> Common.callbackSet = 2;
+      Common.instance.dynamicMethod = () -> Common.callbackSet = 3;
    }
 }
