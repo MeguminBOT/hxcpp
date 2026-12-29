@@ -17,6 +17,7 @@ class TestMain #if nme extends nme.display.Sprite #end {
 
       final runner = new Runner();
       runner.addCase(new TestTypes());
+      runner.addCase(new TestEnum());
       runner.addCase(new TestKeywords());
       runner.addCase(new TestSort());
       runner.addCase(new TestGC());
@@ -73,6 +74,7 @@ class TestMain #if nme extends nme.display.Sprite #end {
    {
       utest.UTest.run([
          new TestTypes(),
+         new TestEnum(),
          new TestKeywords(),
          new TestSort(),
          new TestGC(),

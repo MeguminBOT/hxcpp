@@ -263,6 +263,18 @@ public:
    static void __boot();
 };
 
+template <typename T>
+inline auto IsInstanceOfType(hx::Object *inPtr, int) -> decltype(T::_hx_isEnumValueOf(inPtr))
+{
+   return T::_hx_isEnumValueOf(inPtr);
+}
+
+template <typename T>
+inline bool IsInstanceOfType(hx::Object *inPtr, long)
+{
+   return inPtr->_hx_isInstanceOf(T::_hx_ClassId);
+}
+
 // --- hx::ObjectPtr ---------------------------------------------------------------
 //
 // This class simply provides syntax so that pointers can be written as objects,
@@ -283,7 +295,7 @@ protected:
    {
       if (inPtr)
       {
-         mPtr = inPtr->_hx_isInstanceOf(OBJ_::_hx_ClassId) ? reinterpret_cast<OBJ_*>(inPtr) : 0;
+         mPtr = ::hx::IsInstanceOfType<OBJ_>(inPtr, 0) ? reinterpret_cast<OBJ_*>(inPtr) : 0;
 
          if (inThrowOnInvalid && !mPtr)
             ::hx::BadCast();
