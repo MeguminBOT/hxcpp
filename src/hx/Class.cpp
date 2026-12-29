@@ -133,13 +133,16 @@ Class Class_obj::GetSuper()
 
 
 Class Class_obj__mClass;
+Class Enum_obj__mClass;
 
 Class  Class_obj::__GetClass() const { return Class_obj__mClass; }
 Class &Class_obj::__SGetClass() { return Class_obj__mClass; }
+Class &GetEnumClass() { return Enum_obj__mClass; }
 
 void Class_obj::__boot()
 {
 Static(Class_obj__mClass) = hx::_hx_RegisterClass(HX_CSTRING("Class"),TCanCast<Class_obj>,sNone,sNone, 0,0 , 0, 0 );
+Static(Enum_obj__mClass) = hx::_hx_RegisterClass(HX_CSTRING("Enum"),TCanCast<Class_obj>,sNone,sNone, 0,0 , 0, 0 );
 }
 
 

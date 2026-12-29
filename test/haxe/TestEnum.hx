@@ -69,4 +69,13 @@ class TestEnum extends Test
       Assert.equals("first", caught(Two(1)));
       Assert.equals("second", caught(Three));
    }
+
+   public function testClassAndEnum()
+   {
+      Assert.isTrue(Std.isOfType(held(First), Enum));
+      Assert.isFalse(Std.isOfType(held(First), Class));
+      Assert.isTrue(Std.isOfType(held(TestEnum), Class));
+      Assert.isFalse(Std.isOfType(held(TestEnum), Enum));
+      Assert.isFalse(Std.isOfType(held(One), Enum));
+   }
 }

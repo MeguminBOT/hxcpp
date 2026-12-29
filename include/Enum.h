@@ -3,8 +3,22 @@
 
 
 
-// Enum (ie enum object class def)  is the same as Class.
-typedef hx::Class Enum;
+// Enum (ie enum object class def) holds a Class, and is a type of its own so that
+// classes and enums can be told apart.
+struct Enum : public hx::Class
+{
+   Enum() { }
+   template<typename T>
+   Enum(const T &inValue) : hx::Class(inValue) { }
+};
+
+namespace hx
+{
+   HXCPP_EXTERN_CLASS_ATTRIBUTES hx::Class &GetEnumClass();
+
+   template<>
+   inline hx::Class &ClassOf< ::Enum >() { return GetEnumClass(); }
+}
 
 
 namespace hx
