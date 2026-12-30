@@ -122,7 +122,7 @@ public:
    String toString() HXCPP_OVERRIDE { return String(mValue); }
    String __ToString() const HXCPP_OVERRIDE { return String(mValue); }
    double __ToDouble() const HXCPP_OVERRIDE { return mValue; }
-   int __ToInt() const HXCPP_OVERRIDE { return (int)mValue; }
+   int __ToInt() const HXCPP_OVERRIDE { return hx::DoubleToInt(mValue); }
    cpp::Int64 __ToInt64() const HXCPP_OVERRIDE { return (cpp::Int64)mValue; }
 
    int __Compare(const hx::Object *inRHS) const HXCPP_OVERRIDE
@@ -473,6 +473,8 @@ Dynamic Dynamic::operator+(const Dynamic &inRHS) const
    int t1 = mPtr ? mPtr->__GetType() : vtNull;
    int t2 = inRHS.mPtr ? inRHS.mPtr->__GetType() : vtNull;
 
+   if (t1==vtInt && t2==vtInt)
+      return Dynamic( mPtr->__ToInt() + inRHS.mPtr->__ToInt() );
    if ( (t1==vtInt || t1==vtFloat)  &&  (t2==vtInt || t2==vtFloat) )
    {
       return mPtr->__ToDouble() + inRHS.mPtr->__ToDouble();
@@ -496,7 +498,17 @@ Dynamic Dynamic::operator+(const TYPE &i) const \
 
 DYN_OP_ADD(double)
 DYN_OP_ADD(float)
-DYN_OP_ADD(int)
+
+Dynamic Dynamic::operator+(const int &i) const
+{
+   int t = mPtr ? mPtr->__GetType() : vtNull;
+   if (t==vtInt)
+      return Dynamic( mPtr->__ToInt() + i );
+   if (t==vtString)
+      return Cast<String>() + String(i);
+   return Cast<double>() + i;
+}
+
 DYN_OP_ADD(unsigned int)
 DYN_OP_ADD(short)
 DYN_OP_ADD(unsigned short)

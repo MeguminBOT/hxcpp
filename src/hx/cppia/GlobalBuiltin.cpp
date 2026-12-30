@@ -192,7 +192,7 @@ public:
    const char *getName() HXCPP_OVERRIDE { return "FloatBuiltin0"; }
    ExprType getType() HXCPP_OVERRIDE { return etFloat; }
 
-   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return runFloat(ctx); }
+   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return hx::DoubleToInt(runFloat(ctx)); }
    void runVoid(CppiaCtx *ctx) HXCPP_OVERRIDE { runFloat(ctx); }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE { return Dynamic(runFloat(ctx)).mPtr; }
    String runString(CppiaCtx *ctx) HXCPP_OVERRIDE { return String(runFloat(ctx)); }
@@ -233,7 +233,7 @@ public:
    const char *getName() HXCPP_OVERRIDE { return "FloatBuiltin1"; }
    ExprType getType() HXCPP_OVERRIDE { return etFloat; }
 
-   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return runFloat(ctx); }
+   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return hx::DoubleToInt(runFloat(ctx)); }
    void runVoid(CppiaCtx *ctx) HXCPP_OVERRIDE { runFloat(ctx); }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE { return Dynamic(runFloat(ctx)).mPtr; }
    String runString(CppiaCtx *ctx) HXCPP_OVERRIDE { return String(runFloat(ctx)); }
@@ -259,7 +259,7 @@ public:
    const char *getName() HXCPP_OVERRIDE { return "FloatBuiltin2"; }
    ExprType getType() HXCPP_OVERRIDE { return etFloat; }
 
-   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return runFloat(ctx); }
+   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return hx::DoubleToInt(runFloat(ctx)); }
    void runVoid(CppiaCtx *ctx) HXCPP_OVERRIDE { runFloat(ctx); }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE { return Dynamic(runFloat(ctx)).mPtr; }
    String runString(CppiaCtx *ctx) HXCPP_OVERRIDE { return String(runFloat(ctx)); }
@@ -287,7 +287,7 @@ public:
    const char *getName() HXCPP_OVERRIDE { return "FloatBuiltin3"; }
    ExprType getType() HXCPP_OVERRIDE { return etFloat; }
 
-   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return runFloat(ctx); }
+   int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE { return hx::DoubleToInt(runFloat(ctx)); }
    void runVoid(CppiaCtx *ctx) HXCPP_OVERRIDE { runFloat(ctx); }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE { return Dynamic(runFloat(ctx)).mPtr; }
    String runString(CppiaCtx *ctx) HXCPP_OVERRIDE { return String(runFloat(ctx)); }

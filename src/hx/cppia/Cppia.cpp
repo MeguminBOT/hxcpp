@@ -6745,6 +6745,8 @@ struct OpMult : public BinOp
    }
    Float runFloat(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
+      if (type==etInt)
+         return runInt(ctx);
       Float lval = left->runFloat(ctx);
       BCR_CHECK;
       return lval * right->runFloat(ctx);
@@ -6803,6 +6805,8 @@ struct OpSub : public BinOp
    }
    Float runFloat(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
+      if (type==etInt)
+         return runInt(ctx);
       Float lval = left->runFloat(ctx);
       BCR_CHECK;
       return lval - right->runFloat(ctx);
@@ -7482,10 +7486,14 @@ struct OpNeg : public CppiaExpr
    }
    Float runFloat(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
+      if (type==etInt)
+         return runInt(ctx);
       return - value->runFloat(ctx);
    }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
+      if (type==etInt)
+         return Dynamic(runInt(ctx)).mPtr;
       return Dynamic(- value->runFloat(ctx)).mPtr;
    }
 
@@ -7496,6 +7504,12 @@ struct OpNeg : public CppiaExpr
       {
          value->genCode(compiler, sJitTemp0.as(jtInt), etInt);
          compiler->negate(inDest, sJitTemp0.as(jtInt) );
+      }
+      else if (type==etInt)
+      {
+         value->genCode(compiler, sJitTemp0.as(jtInt), etInt);
+         compiler->negate(sJitTemp0.as(jtInt), sJitTemp0.as(jtInt) );
+         compiler->convert(sJitTemp0, etInt, inDest, destType);
       }
       else
       {
@@ -7557,6 +7571,8 @@ struct OpAdd : public BinOp
    }
    Float runFloat(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
+      if (type==etInt)
+         return runInt(ctx);
       Float lval = left->runFloat(ctx);
       BCR_CHECK;
       return lval + right->runFloat(ctx);
@@ -7569,12 +7585,12 @@ struct OpAdd : public BinOp
          left->genCode(compiler,JitVal(),etVoid);
          right->genCode(compiler,JitVal(),etVoid);
       }
-      else if (destType==etInt || (left->getType()==etInt && right->getType()==etInt && destType==etObject) )
+      else if (destType==etInt || (left->getType()==etInt && right->getType()==etInt) )
       {
          JitTemp temp(compiler,jtInt);
          left->genCode(compiler,temp,etInt);
          right->genCode(compiler,sJitTemp0,etInt);
-         if (destType==etObject)
+         if (destType!=etInt)
          {
             compiler->add( sJitTemp0.as(jtInt), temp, sJitTemp0.as(jtInt) );
             compiler->convert(sJitTemp0, etInt, inDest, destType);

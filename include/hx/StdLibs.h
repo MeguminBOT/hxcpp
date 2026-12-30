@@ -85,6 +85,13 @@ HXCPP_EXTERN_CLASS_ATTRIBUTES int __hxcpp_irand(int inMax);
 // --- Casting/Converting ---------------------------------------------------------
 HXCPP_EXTERN_CLASS_ATTRIBUTES bool  __instanceof(const Dynamic &inValue, const Dynamic &inType);
 HXCPP_EXTERN_CLASS_ATTRIBUTES int   __int__(double x);
+namespace hx
+{
+inline int DoubleToInt(double inValue)
+{
+   return inValue>=-2147483648.0 && inValue<2147483648.0 ? (int)inValue : __int__(inValue);
+}
+}
 HXCPP_EXTERN_CLASS_ATTRIBUTES bool  __hxcpp_same_closure(Dynamic &inF1,Dynamic &inF2);
 HXCPP_EXTERN_CLASS_ATTRIBUTES Dynamic __hxcpp_parse_int(const String &inString);
 HXCPP_EXTERN_CLASS_ATTRIBUTES double __hxcpp_parse_float(const String &inString);
