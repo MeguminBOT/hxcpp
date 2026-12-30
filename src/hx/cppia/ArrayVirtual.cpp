@@ -169,7 +169,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
    {
       if (FUNC==afPush)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          hx::Object * val = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -177,7 +177,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afContains)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          hx::Object * val = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -185,7 +185,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afRemove)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          hx::Object * val = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -193,7 +193,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afIndexOf)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Dynamic a0 = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -203,7 +203,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afLastIndexOf)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Dynamic a0 = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -225,7 +225,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
    {
       if (FUNC==afJoin)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Dynamic a0 = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -234,7 +234,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
 
       if (FUNC==afToString)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return thisVal->toString();
       }
@@ -261,7 +261,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
 
 
-      ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+      ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
       BCR_CHECK;
       CPPIA_CHECK(thisVal);
 
@@ -408,7 +408,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
    {
       if (FUNC==afSort)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          Dynamic a0 = args[0]->runObject(ctx);
          BCR_VCHECK;
@@ -418,7 +418,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afInsert)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          Dynamic pos = args[0]->runObject(ctx);
          BCR_VCHECK;
@@ -429,7 +429,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afUnshift)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          Dynamic val = args[0]->runObject(ctx);
          BCR_VCHECK;
@@ -438,7 +438,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==af__SetSizeExact)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int size = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -447,7 +447,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
       }
       if (FUNC==afBlit)
       {
-         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)thisExpr->runObject(ctx);
+         ArrayAnyImpl *thisVal = (ArrayAnyImpl *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int destElem = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -626,7 +626,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
    {
       JitTemp thisVal(compiler,etObject);
       if (FUNC!=afBlit)
-         thisExpr->genCode(compiler,thisVal,etObject);
+         genNotNull(compiler,thisExpr,thisVal,etObject);
 
       switch(FUNC)
       {
@@ -742,7 +742,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
          case af__SetSizeExact:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitArg1.as(jtInt), etInt);
                compiler->callNative( (void *)arraySetSizeExact, thisVal, sJitArg1.as(jtInt));
                break;
@@ -751,7 +751,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
          case afResize:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitArg1.as(jtInt), etInt);
                compiler->callNative( (void *)arrayResize, thisVal, sJitArg1.as(jtInt));
                break;
@@ -762,7 +762,7 @@ struct ArrayBuiltinAny : public ArrayBuiltinBase
 
                // this, inDestElement, inSourceArray, inSourceElement, inElementCount
                JitMultiArgs fargs(compiler, 5);
-               thisExpr->genCode(compiler, fargs.arg(0,jtPointer), etObject);
+               genNotNull(compiler, thisExpr, fargs.arg(0,jtPointer), etObject);
                args[0]->genCode(compiler, fargs.arg(1,jtInt), etInt);
                args[1]->genCode(compiler, fargs.arg(2,jtPointer), etObject);
                args[2]->genCode(compiler, fargs.arg(3,jtInt), etInt);

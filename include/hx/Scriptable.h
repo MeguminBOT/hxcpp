@@ -95,7 +95,7 @@ inline void StackContext::returnObject(Dynamic d)
 
 inline hx::Object *StackContext::getThis(bool inCheckPtr)
 {
-   #ifdef HXCPP_CHECK_POINTER
+   #if defined(HXCPP_CHECK_POINTER) || defined(HXCPP_CPPIA_CHECK_POINTER)
       if (inCheckPtr)
       {
          if (!*(hx::Object **)frame) NullReference("This", false);

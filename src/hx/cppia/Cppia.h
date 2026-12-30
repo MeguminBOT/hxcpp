@@ -806,7 +806,8 @@ public:
 #endif
 
 
-#ifdef HXCPP_CHECK_POINTER
+#if defined(HXCPP_CHECK_POINTER) || defined(HXCPP_CPPIA_CHECK_POINTER)
+   #define CPPIA_CHECKS_NULL
    #ifdef HXCPP_GC_CHECK_POINTER
       #define CPPIA_CHECK(obj) if (!obj) NullReference("Object", false);  GCCheckPointer(obj);
    #else
@@ -814,6 +815,27 @@ public:
    #endif
 #else
    #define CPPIA_CHECK(obj) { }
+#endif
+
+// The list a script reads from, writes to or calls, which has to be there
+static inline hx::Object *runNotNull(CppiaExpr *inExpr, CppiaCtx *ctx)
+{
+   hx::Object *value = inExpr->runObject(ctx);
+   #ifdef CPPIA_CHECKS_NULL
+   if (!value && !ctx->breakContReturn && !ctx->exception)
+      NullReference("Object", false);
+   #endif
+   return value;
+}
+
+#ifdef CPPIA_JIT
+void genNullReferenceExceptionCheck(CppiaCompiler *compiler, const JitVal &reg);
+
+static inline void genNotNull(CppiaCompiler *compiler, CppiaExpr *inExpr, const JitVal &inDest, ExprType inType)
+{
+   inExpr->genCode(compiler, inDest, inType);
+   genNullReferenceExceptionCheck(compiler, inDest);
+}
 #endif
 
 #ifdef HXCPP_CHECK_POINTER

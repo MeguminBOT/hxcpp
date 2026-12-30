@@ -113,7 +113,7 @@ struct ArraySetter : public ArrayBuiltinBase
    }
    int runInt(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
-      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(thisExpr->runObject(ctx));
+      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(runNotNull(thisExpr, ctx));
       BCR_CHECK;
       int i = args[0]->runInt(ctx);
       BCR_CHECK;
@@ -127,7 +127,7 @@ struct ArraySetter : public ArrayBuiltinBase
    }
    Float  runFloat(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
-      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(thisExpr->runObject(ctx));
+      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(runNotNull(thisExpr, ctx));
       BCR_CHECK;
       int i = args[0]->runInt(ctx);
       BCR_CHECK;
@@ -141,7 +141,7 @@ struct ArraySetter : public ArrayBuiltinBase
    }
    String  runString(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
-      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(thisExpr->runObject(ctx));
+      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(runNotNull(thisExpr, ctx));
       BCR_CHECK;
       int i = args[0]->runInt(ctx);
       BCR_CHECK;
@@ -155,7 +155,7 @@ struct ArraySetter : public ArrayBuiltinBase
    }
    hx::Object *runObject(CppiaCtx *ctx) HXCPP_OVERRIDE
    {
-      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(thisExpr->runObject(ctx));
+      Array_obj<ELEM> *thisVal = reinterpret_cast<Array_obj<ELEM>*>(runNotNull(thisExpr, ctx));
       BCR_CHECK;
       int i = args[0]->runInt(ctx);
       BCR_CHECK;
@@ -248,7 +248,7 @@ struct ArraySetter : public ArrayBuiltinBase
       if ((int)FUNC::op==aoSet)
       {
          JitTemp thisVal(compiler,jtPointer);
-         thisExpr->genCode(compiler, thisVal, etObject);
+         genNotNull(compiler, thisExpr, thisVal, etObject);
 
          // sJitTemp1 = index
          JitTemp index(compiler,jtInt);
@@ -345,7 +345,7 @@ struct ArraySetter : public ArrayBuiltinBase
       {
          // this, inDestElement, index, value(right hand side)
          JitMultiArgs margs(compiler, 3);
-         thisExpr->genCode(compiler, margs.arg(0,jtPointer), etObject);
+         genNotNull(compiler, thisExpr, margs.arg(0,jtPointer), etObject);
          args[0]->genCode(compiler, margs.arg(1,jtInt), etInt);
          args[1]->genCode(compiler, margs.arg(2,getJitType(rightHandType)), rightHandType);
 
@@ -463,7 +463,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
    {
       if (FUNC==afPush)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -473,19 +473,19 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afPop)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToInt(thisVal->pop());
       }
       if (FUNC==afShift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToInt(thisVal->shift());
       }
       if (FUNC==afContains)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -494,7 +494,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afRemove)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -503,7 +503,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afIndexOf)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -514,7 +514,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afLastIndexOf)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -525,7 +525,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__get)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -533,7 +533,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__set)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int i = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -549,7 +549,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__crement)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -569,25 +569,25 @@ struct ArrayBuiltin : public ArrayBuiltinBase
    {
       if (FUNC==afPop)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToFloat(thisVal->pop());
       }
       if (FUNC==afShift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToFloat(thisVal->shift());
       }
       if (FUNC==af__get)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToFloat(thisVal->__get(args[0]->runInt(ctx)));
       }
       if (FUNC==af__set)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int i = args[0]->runInt(ctx);
          ELEM elem;
@@ -602,7 +602,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__crement)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          ELEM &elem = thisVal->Item(args[0]->runInt(ctx));
 
          Float result = ValToFloat(CREMENT::run(elem));
@@ -623,19 +623,19 @@ struct ArrayBuiltin : public ArrayBuiltinBase
    {
       if (FUNC==afPop)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToString(thisVal->pop());
       }
       if (FUNC==afShift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return ValToString(thisVal->shift());
       }
       if (FUNC==af__get)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -643,7 +643,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__set)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int i = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -658,7 +658,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__crement)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -674,7 +674,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afJoin)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          String space = args[0]->runString(ctx);
          BCR_CHECK;
@@ -683,7 +683,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afToString)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return thisVal->toString();
       }
@@ -697,7 +697,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
    {
       if (FUNC==af__get)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -705,7 +705,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__set)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int i = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -719,7 +719,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__crement)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int idx = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -735,13 +735,13 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afPop)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return Dynamic(thisVal->pop()).mPtr;
       }
       if (FUNC==afShift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return Dynamic(thisVal->shift()).mPtr;
       }
@@ -749,7 +749,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afConcat)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Array_obj<ELEM> *inVal = (Array_obj<ELEM>*)args[0]->runObject(ctx);
          BCR_CHECK;
@@ -757,13 +757,13 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afCopy)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return thisVal->copy().mPtr;
       }
       if (FUNC==afSplice)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int pos = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -773,7 +773,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afSlice)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          int pos = args[0]->runInt(ctx);
          BCR_CHECK;
@@ -784,7 +784,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       if (FUNC==afMap)
       {
          // TODO - maybe make this more efficient
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Dynamic func = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -797,7 +797,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afFilter)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          Dynamic func = args[0]->runObject(ctx);
          BCR_CHECK;
@@ -806,13 +806,13 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afIterator)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return thisVal->iterator().mPtr;
       }
       if (FUNC==afKeyValueIterator)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_CHECK;
          return thisVal->keyValueIterator().mPtr;
       }
@@ -830,19 +830,19 @@ struct ArrayBuiltin : public ArrayBuiltinBase
    {
       if (FUNC==afPop)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          thisVal->pop();
       }
       if (FUNC==afShift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          thisVal->shift();
       }
       if (FUNC==af__set)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int i = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -856,7 +856,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__crement)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int idx = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -877,13 +877,13 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afReverse)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          thisVal->reverse();
       }
       if (FUNC==afSort)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          Dynamic func = args[0]->runObject(ctx);
          BCR_VCHECK;
@@ -891,7 +891,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afInsert)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int pos = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -902,7 +902,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==afUnshift)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          ELEM elem;
          runValue(elem,ctx,args[0]);
@@ -911,7 +911,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
       }
       if (FUNC==af__SetSizeExact)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int size = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -920,7 +920,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afResize)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM>*)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int size = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -930,7 +930,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
       if (FUNC==afBlit)
       {
-         Array_obj<ELEM> *thisVal = (Array_obj<ELEM> *)thisExpr->runObject(ctx);
+         Array_obj<ELEM> *thisVal = (Array_obj<ELEM> *)runNotNull(thisExpr, ctx);
          BCR_VCHECK;
          int destElem = args[0]->runInt(ctx);
          BCR_VCHECK;
@@ -1229,7 +1229,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          // Array<ELEM>
          case afPush:
             {
-               thisExpr->genCode(compiler, sJitTemp0, etObject);
+               genNotNull(compiler, thisExpr, sJitTemp0, etObject);
                JumpId enough = compiler->compare( cmpI_LESS, sJitTemp0.star(jtInt, ArrayBase::lengthOffset()),
                                                              sJitTemp0.star(jtInt, ArrayBase::allocOffset()) );
 
@@ -1317,7 +1317,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
                ExprType elemType = (ExprType)ExprTypeOf<ELEM>::value;
                JitTemp tempVal(compiler, elemType);
 
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, index, etInt);
                args[1]->genCode(compiler, tempVal, elemType);
 
@@ -1418,7 +1418,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case af__get:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                if (destType==etObject)
                {
@@ -1530,7 +1530,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afUnshift:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                ExprType elemType = (ExprType)ExprTypeOf<ELEM>::value;
                JitTemp val(compiler,getJitType(elemType));
@@ -1547,7 +1547,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
                JitType jt = getJitType(elemType);
 
                // sJitTemp1 = this
-               thisExpr->genCode(compiler, sJitTemp1.as(jtPointer), etObject);
+               genNotNull(compiler, thisExpr, sJitTemp1.as(jtPointer), etObject);
                // sJitTemp0 = length
                compiler->move( sJitTemp0.as(jtInt), sJitTemp1.star(jtInt, ArrayBase::lengthOffset()) );
 
@@ -1660,7 +1660,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afSort:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitTemp1, etObject);
                compiler->callNative( (void *)runSort, thisVal, sJitTemp1 );
                compiler->checkException();
@@ -1672,7 +1672,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
             {
                JitTemp thisVal(compiler, jtPointer);
                JitTemp value(compiler, jtString);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, value, etString);
                compiler->callNative( (void *)runJoin, thisVal, value );
                compiler->checkException();
@@ -1684,7 +1684,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afContains:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                ExprType elemType = (ExprType)ExprTypeOf<ELEM>::value;
                JitTemp val(compiler,getJitType(elemType));
@@ -1700,7 +1700,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afRemove:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                ExprType elemType = (ExprType)ExprTypeOf<ELEM>::value;
                JitTemp val(compiler,getJitType(elemType));
@@ -1718,7 +1718,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afLastIndexOf:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                ExprType elemType = (ExprType)ExprTypeOf<ELEM>::value;
                JitTemp val(compiler,getJitType(elemType));
@@ -1736,14 +1736,14 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          // Array<ELEM>
          case afIterator:
             {
-               thisExpr->genCode(compiler, sJitTemp0, etObject);
+               genNotNull(compiler, thisExpr, sJitTemp0, etObject);
                compiler->callNative( (void *)runGetIteratator, sJitTemp0.as(jtPointer) );
                compiler->convertReturnReg(etObject, inDest, destType);
                break;
             }
          case afKeyValueIterator:
             {
-               thisExpr->genCode(compiler, sJitTemp0, etObject);
+               genNotNull(compiler, thisExpr, sJitTemp0, etObject);
                compiler->callNative( (void *)runGetKeyValueIteratator, sJitTemp0.as(jtPointer) );
                compiler->convertReturnReg(etObject, inDest, destType);
                break;
@@ -1753,7 +1753,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afInsert:
             {
                JitTemp thisVal(compiler, jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                JitTemp pos(compiler, jtInt);
                args[0]->genCode(compiler, pos, etInt);
@@ -1770,7 +1770,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afConcat:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitArg1.as(jtPointer), etObject);
                compiler->callNative( (void *)runConcat, thisVal, sJitArg1.as(jtPointer));
                compiler->convertReturnReg(etObject, inDest, destType);
@@ -1781,7 +1781,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case af__SetSizeExact:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitArg1.as(jtInt), etInt);
                compiler->callNative( (void *)runSetSizeExact, thisVal, sJitArg1.as(jtInt));
                break;
@@ -1790,7 +1790,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afResize:
             {
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
                args[0]->genCode(compiler, sJitArg1.as(jtInt), etInt);
                compiler->callNative( (void *)runResize, thisVal, sJitArg1.as(jtInt));
                break;
@@ -1801,7 +1801,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
             {
                // this, inDestElement, inSourceArray, inSourceElement, inElementCount
                JitMultiArgs fargs(compiler, 5);
-               thisExpr->genCode(compiler, fargs.arg(0,jtPointer), etObject);
+               genNotNull(compiler, thisExpr, fargs.arg(0,jtPointer), etObject);
                args[0]->genCode(compiler, fargs.arg(1,jtInt), etInt);
                args[1]->genCode(compiler, fargs.arg(2,jtPointer), etObject);
                args[2]->genCode(compiler, fargs.arg(3,jtInt), etInt);
@@ -1817,7 +1817,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
                CrementOp op = (CrementOp)CREMENT::OP;
 
                JitTemp thisVal(compiler,jtPointer);
-               thisExpr->genCode(compiler, thisVal, etObject);
+               genNotNull(compiler, thisExpr, thisVal, etObject);
 
                // sJitTemp0 = index
                args[0]->genCode(compiler, sJitTemp1, etInt);
@@ -1849,13 +1849,13 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
          // Array<ELEM>
          case afReverse:
-            thisExpr->genCode(compiler, sJitArg0.as(jtPointer), etObject);
+            genNotNull(compiler, thisExpr, sJitArg0.as(jtPointer), etObject);
             compiler->callNative( (void *)runReverse, sJitArg0.as(jtPointer) );
             break;
 
          // Array<ELEM>
          case afShift:
-            thisExpr->genCode(compiler, sJitArg0.as(jtPointer), etObject);
+            genNotNull(compiler, thisExpr, sJitArg0.as(jtPointer), etObject);
             compiler->callNative( (void *)runShift, sJitArg0.as(jtPointer) );
             compiler->convertReturnReg(etObject, inDest, destType, isBoolElem() );
             break;
@@ -1865,7 +1865,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afSlice:
             {
             JitTemp thisVal(compiler,jtPointer);
-            thisExpr->genCode(compiler, thisVal, etObject);
+            genNotNull(compiler, thisExpr, thisVal, etObject);
 
             JitTemp pos(compiler,jtInt);
             args[0]->genCode(compiler, pos, etInt);
@@ -1883,7 +1883,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afSplice:
             {
             JitTemp thisVal(compiler,jtPointer);
-            thisExpr->genCode(compiler, thisVal, etObject);
+            genNotNull(compiler, thisExpr, thisVal, etObject);
 
             JitTemp pos(compiler,jtInt);
             args[0]->genCode(compiler, pos, etInt);
@@ -1904,7 +1904,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
          // Array<ELEM>
          case afToString:
-            thisExpr->genCode(compiler, sJitArg0, etObject);
+            genNotNull(compiler, thisExpr, sJitArg0, etObject);
             if (destType==etString)
             {
                compiler->callNative( (void *)runToString, sJitArg0, inDest);
@@ -1922,7 +1922,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
 
          // Array<ELEM>
          case afCopy:
-            thisExpr->genCode(compiler, sJitArg0, etObject);
+            genNotNull(compiler, thisExpr, sJitArg0, etObject);
             compiler->callNative( (void *)runCopy, sJitArg0);
             compiler->convertReturnReg(etObject, inDest, destType );
             break;
@@ -1932,7 +1932,7 @@ struct ArrayBuiltin : public ArrayBuiltinBase
          case afFilter:
             {
             JitTemp thisVal(compiler,jtPointer);
-            thisExpr->genCode(compiler, thisVal, etObject);
+            genNotNull(compiler, thisExpr, thisVal, etObject);
             args[0]->genCode(compiler, sJitArg1.as(jtPointer), etObject);
 
             compiler->callNative( (void *)runProcess, thisVal, sJitArg1.as(jtPointer));

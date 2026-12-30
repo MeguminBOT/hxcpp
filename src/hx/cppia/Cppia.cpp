@@ -1982,7 +1982,7 @@ struct CallStatic : public CppiaExpr
 static hx::Object *nullException = 0;
 void genNullReferenceExceptionCheck(CppiaCompiler *compiler, const JitVal &reg)
 {
-   #ifdef HXCPP_CHECK_POINTER
+   #ifdef CPPIA_CHECKS_NULL
    if (!nullException)
       nullException = (HX_CSTRING("Null Object Reference")).makePermanentObject();
 
@@ -2718,7 +2718,7 @@ struct FieldByName : public CppiaDynamicExpr
 
       if (object)
       {
-         object->genCode(compiler, objTemp, etObject);
+         genNotNull(compiler, object, objTemp, etObject);
          objSrc = objTemp;
       }
       else if (staticClass.mPtr)
@@ -4580,7 +4580,7 @@ struct VirtualArrayLength : public CppiaIntExpr
    }
    void genCode(CppiaCompiler *compiler, const JitVal &inDest,ExprType destType) HXCPP_OVERRIDE
    {
-      thisExpr->genCode(compiler,sJitTemp0,etObject);
+      genNotNull(compiler,thisExpr,sJitTemp0,etObject);
       compiler->callNative((void *)getLen, sJitTemp0.as(jtPointer));
       compiler->convertReturnReg(etInt, inDest, destType);
    }
@@ -5434,7 +5434,7 @@ struct DynamicArrayI : public CppiaDynamicExpr
    void genCode(CppiaCompiler *compiler, const JitVal &inDest, ExprType destType) HXCPP_OVERRIDE
    {
       JitTemp obj(compiler,jtPointer);
-      object->genCode(compiler, obj, etObject);
+      genNotNull(compiler, object, obj, etObject);
 
       if (crement==coNone && assign==aoNone)
       {
